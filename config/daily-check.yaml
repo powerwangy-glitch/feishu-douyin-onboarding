@@ -1,0 +1,39 @@
+daily_check:
+  enabled: true
+  trigger_time: "14:00"
+  timezone: "Asia/Shanghai"
+  max_active_days: 7
+  cooldown_after_no_reply: 3
+  
+  scan:
+    calendar: true
+    tasks: true
+    chat_groups: true
+    
+  recommendations:
+    - id: "meeting_prep"
+      condition: "today_events > 3"
+      message: "今天会议密集（{count}个），需要我帮你准备会议材料或整理前置资料吗？"
+      priority: 1
+      
+    - id: "task_urgent"
+      condition: "tasks_due_today > 0"
+      message: "有 {count} 个任务今天截止，要我帮你催一下负责人或调整优先级吗？"
+      priority: 2
+      
+    - id: "free_slot"
+      condition: "free_hours >= 2"
+      message: "下午有 {hours} 小时空档，需要我帮你写文案/搜资料/整理文档吗？"
+      priority: 3
+      
+    - id: "chat_insight"
+      condition: "chat_keywords_match"
+      message: "刚扫到群里在讨论 {topic}，需要我整理相关资料或写个回复草稿吗？"
+      priority: 4
+      
+  report:
+    day7:
+      sections:
+        - value_summary
+        - future_ai
+        - closing

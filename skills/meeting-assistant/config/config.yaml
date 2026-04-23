@@ -1,0 +1,49 @@
+meeting_assistant:
+  # 自动执行开关
+  auto_execute: true
+  
+  # 提醒设置
+  reminder:
+    before_deadline: 1  # 截止前1天提醒
+    on_deadline: true   # 截止当天催办
+    daily_summary: true # 每日推送进度汇总
+    
+  # 周报设置
+  weekly_report:
+    enabled: true
+    time: "18:00"       # 每周五18:00发送周报
+    day: "friday"
+    
+  # 模板配置
+  templates:
+    doc: "templates/doc-template.md"
+    bitable: "templates/bitable-template.json"
+    
+  # 执行器配置
+  executors:
+    doc:
+      enabled: true
+      default_folder: "会议任务文档"
+    calendar:
+      enabled: true
+      default_duration: 60  # 默认会议时长60分钟
+    message:
+      enabled: true
+      default_channel: "feishu"
+    bitable:
+      enabled: true
+      default_template: "任务跟踪"
+    search:
+      enabled: true
+      max_results: 10
+    email:
+      enabled: false  # 需要配置邮件服务
+      
+  # 飞书集成配置
+  feishu:
+    # 文档创建位置
+    doc_folder: "会议文档"
+    # 默认群聊（用于发送通知）
+    default_chat: ""
+    # 任务看板表格
+    task_bitable: "会议任务跟踪"

@@ -1,0 +1,62 @@
+{
+  "name": "meeting-assistant",
+  "version": "1.0.0",
+  "description": "🎯 会议推进助手 - 从会议纪要到任务执行的完整闭环",
+  "main": "scripts/meeting-assistant.js",
+  "author": "Power",
+  "license": "MIT",
+  "keywords": ["meeting", "task", "automation", "feishu", "productivity"],
+  "dependencies": {
+    "axios": "^1.6.0",
+    "yaml": "^2.3.0"
+  },
+  "openclaw": {
+    "minVersion": "0.9.0",
+    "tools": [
+      "feishu_create_doc",
+      "feishu_update_doc",
+      "feishu_fetch_doc",
+      "feishu_calendar_event",
+      "feishu_im_message",
+      "feishu_bitable_record",
+      "feishu_bitable_table",
+      "web_search",
+      "browser"
+    ],
+    "triggers": [
+      "推进会议",
+      "开会了",
+      "会议纪要",
+      "/会议",
+      "帮我推进",
+      "会议助手",
+      "会议跟进",
+      "推进一下"
+    ],
+    "hooks": {
+      "postInstall": "scripts/onboarding.js"
+    },
+    "config": {
+      "auto_execute": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否自动执行任务"
+      },
+      "reminder_before_deadline": {
+        "type": "number",
+        "default": 1,
+        "description": "截止前几天提醒"
+      },
+      "weekly_report_enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用周报"
+      },
+      "weekly_report_time": {
+        "type": "string",
+        "default": "18:00",
+        "description": "周报发送时间"
+      }
+    }
+  }
+}

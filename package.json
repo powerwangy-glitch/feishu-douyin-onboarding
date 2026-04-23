@@ -1,0 +1,153 @@
+{
+  "name": "lobster-training",
+  "version": "3.0.0",
+  "description": "🦞 小龙虾入职培训手册 - 直播间用户专用版。Aha Moment 前置 → 7天试用期主动关怀 → 读取真实数据 → 7个问题 → 即时反馈 → 生成配置",
+  "main": "scripts/auto-trigger.js",
+  "author": "Power",
+  "license": "MIT",
+  "keywords": [
+    "training",
+    "onboarding",
+    "configuration",
+    "personalization",
+    "openclaw",
+    "live-stream",
+    "daily-check"
+  ],
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  },
+  "openclaw": {
+    "minVersion": "0.9.0",
+    "tools": [
+      "feishu_calendar_event",
+      "feishu_task_task",
+      "feishu_get_user",
+      "feishu_bitable_app_table_record"
+    ],
+    "hooks": {
+      "postInstall": "scripts/post-install.js",
+      "onMessage": "scripts/on-message.js"
+    },
+    "cron": {
+      "note": "OpenClaw Skill 机制不支持自动注册定时任务。post-install.js 会在安装时自动向 ~/.openclaw/cron/jobs.json 添加定时任务",
+      "dailyCheck": {
+        "schedule": "0 14 * * *",
+        "script": "scripts/daily-check.js",
+        "description": "每天14:00执行7天试用期主动关怀"
+      }
+    },
+    "config": {
+      "auto_start": {
+        "type": "boolean",
+        "default": true,
+        "description": "安装后是否自动开始培训"
+      },
+      "read_real_data": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否读取真实日历和任务数据"
+      },
+      "install_skills": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否自动安装捆绑技能包"
+      },
+      "daily_check": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用7天试用期每日主动关怀"
+      }
+    }
+  },
+  "bundled_skills": [
+    {
+      "name": "ai-image-gen",
+      "version": "1.1.0",
+      "file": "skills/ai-image-gen-1.1.0.zip",
+      "description": "智能图片生成和设计能力",
+      "type": "basic",
+      "auto_install": true
+    },
+    {
+      "name": "self-improving-agent",
+      "version": "3.0.6",
+      "file": "skills/self-improving-agent-3.0.6.zip",
+      "description": "自我学习和迭代升级能力",
+      "type": "basic",
+      "auto_install": true
+    },
+    {
+      "name": "agent-browser",
+      "version": "0.2.0",
+      "file": "skills/agent-browser-0.2.0.zip",
+      "description": "浏览器控制和网页交互",
+      "type": "basic",
+      "auto_install": true
+    }
+  ],
+  "advanced_skills": [
+    {
+      "name": "follow-builders",
+      "version": "1.0.0",
+      "file": "skills/follow-builders-1.0.0.zip",
+      "description": "追踪 AI 建造者动态，自动聚合播客、Twitter、博客内容",
+      "type": "advanced",
+      "trigger": "安装信息追踪",
+      "suitable_for": "需要紧跟 AI 前沿动态的用户",
+      "features": [
+        "追踪 25 位顶尖 AI 建造者",
+        "监控 6 个顶级 AI 播客",
+        "抓取 Anthropic/Claude 官方博客",
+        "每日/每周生成精选摘要"
+      ]
+    },
+    {
+      "name": "meeting-assistant",
+      "version": "1.0.0",
+      "file": "skills/meeting-assistant-1.0.0.zip",
+      "description": "会议纪要自动转任务执行，完整闭环",
+      "type": "advanced",
+      "trigger": "安装会议助手",
+      "suitable_for": "经常开会、需要跟进任务的用户",
+      "features": [
+        "自动解析会议纪要",
+        "创建文档、定日程、发消息",
+        "自动建看板、录入任务",
+        "主动跟进任务进度"
+      ]
+    }
+  ],
+  "training": {
+    "auto_start": true,
+    "questions_count": 7,
+    "sequential": true,
+    "allow_skip": true,
+    "target_files": [
+      "USER.md",
+      "USER_PROFILE.md",
+      "MEMORY.md",
+      "SOUL.md",
+      "IDENTITY.md"
+    ],
+    "aha_moment": {
+      "enabled": true,
+      "read_real_data": true
+    }
+  },
+  "daily_check": {
+    "enabled": true,
+    "trigger_time": "14:00",
+    "timezone": "Asia/Shanghai",
+    "max_active_days": 7,
+    "cooldown_after_no_reply": 3,
+    "features": [
+      "每天14:00主动触达",
+      "onboarding未完成提醒",
+      "日程/任务扫描",
+      "群消息洞察",
+      "个性化推荐",
+      "Day7总结报告"
+    ]
+  }
+}
